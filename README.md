@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Flaire Leaderboard
 
-## Getting Started
+A modern, responsive leaderboard application built with Next.js, TypeScript, and Tailwind CSS. This project follows a clean architecture with custom hooks, reusable components, and optimized styling.
 
-First, run the development server:
+## 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Dynamic Ranking**: Automatically calculates and displays ranks based on player scores.
+- **Top 3 Highlighting**: Special styling for the top 3 ranked players.
+- **Responsive Table**: Fully responsive design with rank-based row highlighting.
+- **Modular Architecture**: Separated logic using custom hooks and reusable components.
+- **Type Safety**: Built with TypeScript for a robust developer experience.
+
+## 🛠️ Tech Stack
+
+- **Framework**: [Next.js 16 (App Router)](https://nextjs.org/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
+- **Icons**: [Lucide React](https://lucide.dev/) (implied by design needs)
+
+## 📂 Project Structure
+
+```text
+├── src/
+│   ├── app/                    # Next.js App Router pages
+│   │   ├── leadership/         # Main leaderboard page
+│   │   │   ├── layout.tsx      # Page-specific layout
+│   │   │   ├── loading.tsx     # Loading state
+│   │   │   └── page.tsx        # Leaderboard implementation
+│   │   ├── globals.css         # Global Tailwind styles
+│   │   └── layout.tsx          # Root layout
+│   ├── components/             # Reusable UI components
+│   │   ├── Header.tsx          # Page header component
+│   │   └── Table.tsx           # Generic, styled data table
+│   ├── hooks/                  # Custom React hooks
+│   │   └── usePlayers.tsx      # Logic for fetching/ranking players
+│   ├── data/                   # Mock data and constants
+│   │   └── users.ts            # Player data
+│   ├── types/                  # TypeScript interfaces
+│   │   └── players.ts          # Player and Table type definitions
+├── public/                     # Static assets
+├── next.config.ts              # Next.js configuration
+├── tsconfig.json               # TypeScript configuration
+└── README.md                   # Project documentation
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ⚙️ Getting Started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Prerequisites
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Node.js 18.x or higher
+- npm or yarn
 
-## Learn More
+### Installation
 
-To learn more about Next.js, take a look at the following resources:
+1.  **Clone the repository:**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+    ```bash
+    git clone <repository-url>
+    cd interview
+    ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2.  **Install dependencies:**
 
-## Deploy on Vercel
+    ```bash
+    npm install
+    ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3.  **Run the development server:**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+    ```bash
+    npm run dev
+    ```
+
+4.  **Open the application:**
+    Navigate to [http://localhost:3000/leadership](http://localhost:3000/leadership) to view the leaderboard.
+
+## 🧪 Development
+
+### Recommended Workflow
+
+- Use `src/hooks/usePlayers.tsx` for any logic related to data processing or state management.
+- Add/Modify components in `src/components/` and ensure they are reusable.
+- Keep types updated in `src/types/players.ts`.
+
+### Linting
+
+Run the linter to ensure code quality:
+
+```bash
+npm run lint
+```
